@@ -20,7 +20,7 @@
 |-------|------|------|
 | `deep-research` | 1 | 深讀 codebase，產出 `research.md` |
 | `deep-plan` | 2 | Brainstorm + 撰寫 `plan.md` + 標註循環 |
-| `deep-implement` | 3 | 按計畫機械式執行，追蹤進度 |
+| `deep-implement` | 3 | 按計畫機械式執行，含 code review 和失敗重試 |
 
 ## 工作流程
 
@@ -46,7 +46,26 @@ Claude 深讀相關程式碼（完整實作，不只看函式簽名），將發�
 
 ### 階段三：Deep Implement
 
-按 `plan.md` 的 todo 項目依序執行，完成一項標記一項 ✅。遇到阻礙會停下來詢問。
+計畫完成後有兩種執行方式：
+
+| | 推薦：Subagent 並行 | 備選：Sequential |
+|---|---|---|
+| **指令** | `superpowers:subagent-driven-development` | `deep-implement` |
+| **執行方式** | 獨立 task 並行跑 | 按順序逐步執行 |
+| **Code review** | 兩階段 review（spec + quality） | 每個 task 完成後 review |
+| **適合場景** | task 互相獨立 | task 之間有依賴 |
+
+#### Deep Implement 內建保護機制
+
+**失敗重試：**
+- 指令失敗不會停下來問你，自動分析錯誤並換方式修
+- 同一招失敗兩次就換完全不同的方向
+- 最多重試 5 次，都失敗才上報
+
+**三條紅線（不可違反）：**
+1. 完成必須有證據 — test output、build log，不接受「應該可以」
+2. 不能隨便怪環境 — 要先實際驗證版本、錯誤訊息
+3. 放棄前至少試過 3 種不同方法
 
 ## 與 Superpowers 共存
 
