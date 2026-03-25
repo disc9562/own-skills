@@ -29,7 +29,16 @@ For each todo item in plan.md:
 - Mark the task ✅ in plan.md when complete
 - Do not add unnecessary comments, docstrings, or documentation beyond what the plan specifies
 
-### 3. Handle blockers
+### 3. Code Review (after each task)
+
+After completing each task, dispatch a `superpowers:code-reviewer` subagent to review the changes:
+- Provide the subagent with: the task description from plan.md, the files changed, and the diff
+- If issues found: fix them before moving to the next task
+- If approved: proceed to the next task
+
+This ensures sequential execution still gets the same quality checks as subagent-driven-development.
+
+### 4. Handle blockers
 
 If blocked or encountering something unexpected:
 - **Stop immediately**
@@ -37,7 +46,7 @@ If blocked or encountering something unexpected:
 - Do NOT improvise beyond the plan
 - Wait for user guidance
 
-### 4. Completion
+### 5. Completion
 
 After all tasks are marked ✅:
 - Run a final typecheck/lint pass
