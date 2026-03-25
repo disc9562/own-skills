@@ -38,15 +38,27 @@ After completing each task, dispatch a `superpowers:code-reviewer` subagent to r
 
 This ensures sequential execution still gets the same quality checks as subagent-driven-development.
 
-### 4. Handle blockers
+### 4. Handle failures (not blockers)
 
-If blocked or encountering something unexpected:
+When a command fails (test failure, build error, lint error), do NOT stop or ask the user. Instead:
+
+1. **Analyze the failure** — read the error output carefully
+2. **Switch approach** — if the same fix fails twice, try a fundamentally different approach
+3. **Retry loop** — keep fixing and re-running until it passes (max 5 attempts per task)
+4. Only after 5 failed attempts, escalate to the user with:
+   - What you tried (all approaches)
+   - The error outputs
+   - Your best guess at root cause
+
+### 5. Handle blockers
+
+If genuinely blocked (missing dependency, need credentials, ambiguous spec):
 - **Stop immediately**
 - Explain the issue to the user
 - Do NOT improvise beyond the plan
 - Wait for user guidance
 
-### 5. Completion
+### 6. Completion
 
 After all tasks are marked ✅:
 - Run a final typecheck/lint pass
@@ -55,10 +67,18 @@ After all tasks are marked ✅:
   - Any deviations from the plan (should be none or minimal)
   - Suggested next steps (tests, review, etc.)
 
+## Three Red Lines
+
+These rules are **non-negotiable**:
+
+1. **Never claim completion without proof.** Every completed task must have evidence — test output, build log, or command result. "It should work" is not acceptable.
+2. **Never blame the environment without verification.** Before claiming "dependency issue" or "version incompatibility", actually check versions, read error messages, and verify.
+3. **Never give up before exhausting alternatives.** Before saying "I can't do this", you must have tried at least 3 different approaches and documented why each failed.
+
 ## Key Constraints (from Boris Tane)
 
 - **Boring implementation** — all creative decisions were made in the plan
 - **Do not deviate** from the plan without explicit user approval
-- **Do not stop** until all tasks are completed (unless blocked)
+- **Do not stop** until all tasks are completed (unless blocked or failed 5 times)
 - **Mark progress** — update plan.md checkboxes as you go so the user can track progress
 - **Continuous verification** — run available checks (typecheck, lint, tests) frequently
