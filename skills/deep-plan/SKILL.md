@@ -94,4 +94,6 @@ Brainstorm the design collaboratively, produce a detailed plan.md, then iterate 
 **Do NOT implement any code.**
 
 When the user approves the plan, tell them:
-> "plan.md is finalized. When you're ready to build, invoke `deep-implement`."
+> "plan.md is finalized. Ready to execute?
+> - **Recommended:** invoke `superpowers:subagent-driven-development` (parallel execution + two-stage code review)
+> - **Alternative:** invoke `deep-implement` (sequential execution, for tasks with strict dependencies)"
