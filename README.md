@@ -1,65 +1,65 @@
-# Own Skills - Deep Workflow Plugin
+# Own Skills - 深度工作流 Plugin
 
-A Claude Code plugin that merges [Boris Tane's research-plan-implement methodology](https://boristane.com/blog/how-i-use-claude-code/) with [Superpowers'](https://github.com/obra/superpowers) brainstorming-driven design into three composable skills.
+一個 Claude Code plugin，將 [Boris Tane 的 research-plan-implement 方法論](https://boristane.com/blog/how-i-use-claude-code/) 與 [Superpowers](https://github.com/obra/superpowers) 的 brainstorming 設計流程合併為三個可組合的 skills。
 
-## Installation
+## 安裝
 
 ```bash
-# From GitLab/GitHub repo
+# 從 GitLab/GitHub repo 安裝
 /plugin install <your-repo-url>
 
-# From local directory
+# 從本地目錄安裝
 /plugin install own_skills/
 ```
 
-After installation, restart Claude Code or run `/clear` to activate.
+安裝後重啟 Claude Code 或執行 `/clear` 啟用。
 
 ## Skills
 
-| Skill | Phase | Description |
-|-------|-------|-------------|
-| `deep-research` | 1 | Deep-read codebase, produce `research.md` |
-| `deep-plan` | 2 | Brainstorm + write `plan.md` + annotation loop |
-| `deep-implement` | 3 | Execute plan mechanically, track progress |
+| Skill | 階段 | 說明 |
+|-------|------|------|
+| `deep-research` | 1 | 深讀 codebase，產出 `research.md` |
+| `deep-plan` | 2 | Brainstorm + 撰寫 `plan.md` + 標註循環 |
+| `deep-implement` | 3 | 按計畫機械式執行，追蹤進度 |
 
-## Workflow
+## 工作流程
 
 ```
-deep-research → (you review research.md) → deep-plan → (annotation loop) → deep-implement
+deep-research → (你審閱 research.md) → deep-plan → (標註循環) → deep-implement
 ```
 
-Each phase has a **hard gate** — Claude will not auto-advance. You decide when to move to the next phase.
+每個階段都有 **hard gate** — Claude 不會自動跳到下一階段，由你決定何時繼續。
 
-### Phase 1: Deep Research
+### 階段一：Deep Research
 
-Claude deep-reads the relevant code (implementations, not just signatures) and writes `research.md` to project root.
+Claude 深讀相關程式碼（完整實作，不只看函式簽名），將發現寫入專案根目錄的 `research.md`。
 
-### Phase 2: Deep Plan
+### 階段二：Deep Plan
 
-1. Reads `research.md` as context
-2. Asks clarifying questions one at a time (Socratic brainstorming)
-3. Proposes 2-3 approaches with trade-offs
-4. Writes `plan.md` with code snippets and todo list
-5. **Annotation loop** — you review and annotate, Claude updates. Two ways:
-   - Edit `plan.md` directly: add `<!-- NOTE: your feedback -->` or `> NOTE: your feedback`
-   - Tell Claude in chat
+1. 讀取 `research.md` 作為上下文
+2. 一次問一個問題，逐步釐清需求（蘇格拉底式 brainstorming）
+3. 提出 2-3 種方案及優缺點比較
+4. 撰寫 `plan.md`，包含程式碼片段和 todo list
+5. **標註循環** — 你審閱並標註，Claude 更新。兩種方式：
+   - 直接編輯 `plan.md`：加入 `<!-- NOTE: 你的意見 -->` 或 `> NOTE: 你的意見`
+   - 在對話中口頭告訴 Claude
 
-### Phase 3: Deep Implement
+### 階段三：Deep Implement
 
-Executes `plan.md` todo items sequentially. Marks each ✅ as completed. Stops and asks if blocked.
+按 `plan.md` 的 todo 項目依序執行，完成一項標記一項 ✅。遇到阻礙會停下來詢問。
 
-## Coexistence with Superpowers
+## 與 Superpowers 共存
 
-This plugin complements Superpowers — use both:
+此 plugin 與 Superpowers 互補，兩者搭配使用：
 
-| Scenario | Use |
-|----------|-----|
-| New feature in unfamiliar codebase | own-skills (deep-*) |
-| Quick feature in well-known area | Superpowers (brainstorming → writing-plans) |
-| Bug investigation | `deep-research` + Superpowers systematic-debugging |
+| 場景 | 使用 |
+|------|------|
+| 不熟悉的 codebase 開發新功能 | own-skills (deep-*) |
+| 熟悉的區域快速開發 | Superpowers (brainstorming → writing-plans) |
+| Bug 調查 | `deep-research` + Superpowers systematic-debugging |
 | TDD / Code review | Superpowers |
 
-## Output Files
+## 產出檔案
 
-- `research.md` — project root
-- `plan.md` — project root
+- `research.md` — 專案根目錄
+- `plan.md` — 專案根目錄
