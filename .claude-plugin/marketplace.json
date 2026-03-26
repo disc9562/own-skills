@@ -1,0 +1,18 @@
+{
+  "name": "own-skills-dev",
+  "description": "Development marketplace for Own Skills deep workflow plugin",
+  "owner": {
+    "name": "Jay Lin"
+  },
+  "plugins": [
+    {
+      "name": "own-skills",
+      "description": "Deep research-plan-implement workflow: merges Boris Tane's methodology with Superpowers brainstorming",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "Jay Lin"
+      }
+    }
+  ]
+}
