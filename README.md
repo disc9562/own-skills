@@ -14,16 +14,6 @@
 /plugin install own-skills@sdet-test-skill
 ```
 
-### 從 GitHub 安裝
-
-```bash
-# 1. 加入 marketplace
-/plugin marketplace add <github-user>/own-skills
-
-# 2. 安裝 plugin
-/plugin install own-skills@<marketplace-name>
-```
-
 ### 本地開發測試
 
 ```bash
