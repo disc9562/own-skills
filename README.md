@@ -4,12 +4,35 @@
 
 ## 安裝
 
-```bash
-# 從 GitLab/GitHub repo 安裝
-/plugin install <your-repo-url>
+### 從 GitLab 安裝
 
-# 從本地目錄安裝
-/plugin install own_skills/
+```bash
+# 1. 加入 marketplace
+/plugin marketplace add git@gitlab.jkopay.app:sdet/test-skill.git
+
+# 2. 安裝 plugin
+/plugin install own-skills@sdet-test-skill
+```
+
+### 從 GitHub 安裝
+
+```bash
+# 1. 加入 marketplace
+/plugin marketplace add <github-user>/own-skills
+
+# 2. 安裝 plugin
+/plugin install own-skills@<marketplace-name>
+```
+
+### 本地開發測試
+
+```bash
+# 方式 1：直接載入（不需安裝，僅當前 session 有效）
+claude --plugin-dir ./own_skills
+
+# 方式 2：本地 marketplace
+/plugin marketplace add ./own_skills
+/plugin install own-skills@own-skills
 ```
 
 安裝後重啟 Claude Code 或執行 `/clear` 啟用。
