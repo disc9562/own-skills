@@ -31,12 +31,17 @@ For each todo item in plan.md:
 
 ### 3. Code Review (after each task)
 
-After completing each task, dispatch a `superpowers:code-reviewer` subagent to review the changes:
-- Provide the subagent with: the task description from plan.md, the files changed, and the diff
+After completing each task, invoke `superpowers:requesting-code-review` to spawn a review subagent. That skill owns the dispatch mechanism (Task tool + `general-purpose` subagent with superpowers' reviewer prompt template) — do not reinvent it here.
+
+Provide:
+- The task description from plan.md (as `{DESCRIPTION}` / `{PLAN_OR_REQUIREMENTS}`)
+- The git base and head SHAs covering this task's commits
+
+Handle the result:
 - If issues found: fix them before moving to the next task
 - If approved: proceed to the next task
 
-This ensures sequential execution still gets the same quality checks as subagent-driven-development.
+This ensures sequential execution still gets the same quality checks as `superpowers:subagent-driven-development`.
 
 ### 4. Handle failures (not blockers)
 
