@@ -10,8 +10,8 @@
 # 1. 加入 marketplace
 /plugin marketplace add git@gitlab.jkopay.app:sdet/test-skill.git
 
-# 2. 安裝 plugin
-/plugin install own-skills@sdet-test-skill
+# 2. 安裝 plugin（@own-skills-dev 是 marketplace.json 裡的 name，不是 repo 名稱）
+/plugin install own-skills@own-skills-dev
 ```
 
 ### 本地開發測試
@@ -22,7 +22,7 @@ claude --plugin-dir ./own_skills
 
 # 方式 2：本地 marketplace
 /plugin marketplace add ./own_skills
-/plugin install own-skills@own-skills
+/plugin install own-skills@own-skills-dev
 ```
 
 安裝後重啟 Claude Code 或執行 `/clear` 啟用。
